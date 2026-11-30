@@ -131,11 +131,13 @@
                     </Grid.ColumnDefinitions>
                     <StackPanel Grid.Column="0">
                         <TextBlock Text="プログラミング言語の指定" Style="{StaticResource SectionLabel}" />
-                        <ComboBox x:Name="LanguageSelectionComboBox" />
+                        <ComboBox x:Name="LanguageSelectionComboBox"
+                                  AutomationProperties.Name="プログラミング言語の指定" />
                     </StackPanel>
                     <StackPanel Grid.Column="2">
                         <TextBlock Text="データベースの指定" Style="{StaticResource SectionLabel}" />
-                        <ComboBox x:Name="DatabaseSelectionComboBox" />
+                        <ComboBox x:Name="DatabaseSelectionComboBox"
+                                  AutomationProperties.Name="データベースの指定" />
                     </StackPanel>
                 </Grid>
             </Border>
