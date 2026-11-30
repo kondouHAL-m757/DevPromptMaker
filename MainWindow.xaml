@@ -116,23 +116,47 @@
             </Grid>
         </Border>
 
-        <Grid Grid.Row="2" Margin="0,20,0,0">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="12" />
-                <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
-            <TextBlock x:Name="StatusText" Grid.Column="0" VerticalAlignment="Center"
-                       Foreground="#707981" FontSize="12" Text="お題は保存されません。" />
-            <Button Grid.Column="1" Content="お題をコピー" Click="CopyButton_Click"
-                    Padding="18,11" FontSize="14" FontWeight="SemiBold"
-                    Background="White" Foreground="#2E7568" BorderBrush="#CBD8D1"
-                    BorderThickness="1" Cursor="Hand" />
-            <Button Grid.Column="3" Content="新しいお題をつくる" Click="GenerateButton_Click"
-                    Padding="20,11" FontSize="14" FontWeight="SemiBold"
-                    Background="#2E7568" Foreground="White" BorderBrush="#2E7568"
-                    BorderThickness="1" Cursor="Hand" />
+        <Grid Grid.Row="2" Margin="0,16,0,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Border Grid.Row="0" Style="{StaticResource SectionCard}" Padding="16,12"
+                    Margin="0,0,0,12">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="16" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="プログラミング言語の指定" Style="{StaticResource SectionLabel}" />
+                        <ComboBox x:Name="LanguageSelectionComboBox" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="データベースの指定" Style="{StaticResource SectionLabel}" />
+                        <ComboBox x:Name="DatabaseSelectionComboBox" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="12" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="StatusText" Grid.Column="0" VerticalAlignment="Center"
+                           Foreground="#707981" FontSize="12" Text="お題は保存されません。" />
+                <Button Grid.Column="1" Content="お題をコピー" Click="CopyButton_Click"
+                        Padding="18,11" FontSize="14" FontWeight="SemiBold"
+                        Background="White" Foreground="#2E7568" BorderBrush="#CBD8D1"
+                        BorderThickness="1" Cursor="Hand" />
+                <Button Grid.Column="3" Content="新しいお題をつくる" Click="GenerateButton_Click"
+                        Padding="20,11" FontSize="14" FontWeight="SemiBold"
+                        Background="#2E7568" Foreground="White" BorderBrush="#2E7568"
+                        BorderThickness="1" Cursor="Hand" />
+            </Grid>
         </Grid>
     </Grid>
 </Window>
