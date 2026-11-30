@@ -10,6 +10,18 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        var workArea = SystemParameters.WorkArea;
+        MinWidth = Math.Min(MinWidth, workArea.Width);
+        MinHeight = Math.Min(MinHeight, workArea.Height);
+        Width = Math.Min(Width, workArea.Width);
+        Height = Math.Min(Height, workArea.Height);
+        LanguageSelectionComboBox.ItemsSource =
+            new[] { PromptGenerator.RandomOption }.Concat(PromptGenerator.Languages);
+        DatabaseSelectionComboBox.ItemsSource =
+            new[] { PromptGenerator.RandomOption, PromptGenerator.NoDatabaseOption }
+                .Concat(PromptGenerator.Databases);
+        LanguageSelectionComboBox.SelectedIndex = 0;
+        DatabaseSelectionComboBox.SelectedIndex = 0;
         GeneratePrompt();
     }
 
@@ -36,7 +48,11 @@ public partial class MainWindow : Window
 
     private void GeneratePrompt()
     {
-        _currentPrompt = _generator.Generate();
+        var language = LanguageSelectionComboBox.SelectedItem as string;
+        var database = DatabaseSelectionComboBox.SelectedItem as string;
+        _currentPrompt = _generator.Generate(
+            language == PromptGenerator.RandomOption ? null : language,
+            database == PromptGenerator.RandomOption ? null : database);
         AppNameText.Text = _currentPrompt.AppName;
         LanguageText.Text = _currentPrompt.Language;
         DatabaseText.Text = _currentPrompt.UsesDatabase

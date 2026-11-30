@@ -2,6 +2,9 @@ namespace DevPromptMaker;
 
 public sealed class PromptGenerator
 {
+    public const string RandomOption = "ランダム";
+    public const string NoDatabaseOption = "使用しない";
+
     private static readonly string[] AppNames =
     [
         "まち歩き発見ノート", "今日の献立パレット", "読書ログの小箱", "旅じたくチェック",
@@ -9,8 +12,12 @@ public sealed class PromptGenerator
         "おうち在庫リスト", "学びの積み木", "ひらめきストック", "家計の見える化ノート"
     ];
 
-    private static readonly string[] Languages =
-        ["C#", "C++", "Java", "Python", "JavaScript"];
+    public static IReadOnlyList<string> Languages { get; } = Array.AsReadOnly(new[]
+    {
+        "C", "C#", "C++", "Java", "Kotlin", "Swift", "Go", "Rust", "Python",
+        "JavaScript", "TypeScript", "PHP", "Ruby", "Dart", "Visual Basic .NET",
+        "PowerShell", "R"
+    });
 
     private static readonly string[] FeatureIdeas =
     [
@@ -23,29 +30,29 @@ public sealed class PromptGenerator
         "入力内容を確認してから登録できる", "今日のおすすめをランダムに提案する"
     ];
 
-    private static readonly string[] Databases =
-        ["SQLite", "SQL Server", "PostgreSQL", "MySQL", "MongoDB"];
+    public static IReadOnlyList<string> Databases { get; } = Array.AsReadOnly(new[]
+    {
+        "SQLite", "SQL Server", "PostgreSQL", "MySQL", "MariaDB", "Oracle Database",
+        "MongoDB", "Redis"
+    });
 
     private Prompt? _previous;
 
-    public Prompt Generate()
+    public Prompt Generate(string? language = null, string? database = null)
     {
         Prompt next;
         do
         {
-            var features = FeatureIdeas
-                .OrderBy(_ => Random.Shared.Next())
-                .Take(3)
-                .ToArray();
-            var database = Random.Shared.Next(2) == 0
-                ? "使用しない"
-                : Databases[Random.Shared.Next(Databases.Length)];
+            var features = PickFeatures(3);
+            var selectedDatabase = database ?? (Random.Shared.Next(2) == 0
+                ? NoDatabaseOption
+                : Pick(Databases));
 
             next = new Prompt(
                 Pick(AppNames),
-                Pick(Languages),
+                language ?? Pick(Languages),
                 features,
-                database);
+                selectedDatabase);
         }
         while (_previous is not null && SamePrompt(next, _previous));
 
@@ -53,8 +60,20 @@ public sealed class PromptGenerator
         return next;
     }
 
-    private static string Pick(string[] options) =>
-        options[Random.Shared.Next(options.Length)];
+    private static string Pick(IReadOnlyList<string> options) =>
+        options[Random.Shared.Next(options.Count)];
+
+    private static string[] PickFeatures(int count)
+    {
+        var shuffled = (string[])FeatureIdeas.Clone();
+        for (var index = 0; index < count; index++)
+        {
+            var selectedIndex = Random.Shared.Next(index, shuffled.Length);
+            (shuffled[index], shuffled[selectedIndex]) = (shuffled[selectedIndex], shuffled[index]);
+        }
+
+        return shuffled[..count];
+    }
 
     private static bool SamePrompt(Prompt left, Prompt right) =>
         left.AppName == right.AppName &&
