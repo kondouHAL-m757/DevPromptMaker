@@ -17,3 +17,52 @@ dotnet run --project DevPromptMaker.csproj
 ```powershell
 dotnet build DevPromptMaker.csproj
 ```
+
+## Pull Request と GitHub Copilot code review
+
+### GitHub リポジトリへの接続（新規リポジトリの場合）
+
+GitHub 上に空のリポジトリを作成し、次のコマンドで接続先を設定します。`<OWNER>` と `<REPOSITORY>` は実際の値に置き換えてください。2つ目のコマンドで、現在のコミットをGitHubの `main` ブランチとして登録します。
+
+```powershell
+git remote add origin https://github.com/<OWNER>/<REPOSITORY>.git
+git push origin HEAD:main
+```
+
+GitHub の認証を求められた場合は、組織で許可された認証方法を使用してください。既存のGitHubリポジトリを使う場合は、既存の `origin` やブランチを確認し、次の手順ではそのリポジトリの既定ブランチから作業ブランチを作成してください。
+
+### 変更をPRにする
+
+1. 作業用ブランチを作成します。
+
+   ```powershell
+   git switch -c feature/変更内容
+   ```
+
+2. 変更を実装し、ビルドで確認します。
+
+   ```powershell
+   dotnet build DevPromptMaker.csproj --configuration Release
+   ```
+
+3. 変更をコミットしてGitHubへ送信します。
+
+   ```powershell
+   git add .
+   git commit -m "変更内容を簡潔に記述"
+   git push -u origin feature/変更内容
+   ```
+
+4. GitHub のリポジトリで **Compare & pull request** を選び、変更先ブランチ（通常は `main`）を確認してPRを作成します。
+5. PRの **Reviewers** から **Copilot** の **Request** を選びます。Copilotが表示されない場合は、下記の設定を確認してください。
+6. CopilotのレビューコメントとActionsのビルド結果を確認し、必要な修正を行います。修正をpushした後、必要ならCopilotにレビューを再依頼します。
+7. 指摘への対応と必要な人間のレビューが済んだら、リポジトリのルールに従ってマージします。
+
+### Copilotレビューの前提
+
+- リポジトリまたは所属組織で GitHub Copilot code review が有効になっている必要があります。利用可否は契約プランや管理者のポリシーにも依存します。
+- Copilotのレビューは通常、レビューコメントとして投稿され、必須承認の代わりにはなりません。指摘を確認し、人間によるレビューも行ってください。
+- このリポジトリのCopilotレビューでは [`.github/copilot-instructions.md`](.github/copilot-instructions.md) の指示を参照します。
+- PRを作成すると GitHub Actions が Windows 上で .NET 10 のReleaseビルドを実行します。失敗した場合はログを確認して修正してください。
+
+Copilotの利用設定や最新の操作方法は、[GitHub公式のCopilot code review手順](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/request-a-code-review/use-code-review)を参照してください。
