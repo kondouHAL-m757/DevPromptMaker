@@ -33,10 +33,7 @@ public sealed class PromptGenerator
         Prompt next;
         do
         {
-            var features = FeatureIdeas
-                .OrderBy(_ => Random.Shared.Next())
-                .Take(3)
-                .ToArray();
+            var features = PickFeatures(3);
             var database = Random.Shared.Next(2) == 0
                 ? "使用しない"
                 : Databases[Random.Shared.Next(Databases.Length)];
@@ -55,6 +52,18 @@ public sealed class PromptGenerator
 
     private static string Pick(string[] options) =>
         options[Random.Shared.Next(options.Length)];
+
+    private static string[] PickFeatures(int count)
+    {
+        var shuffled = (string[])FeatureIdeas.Clone();
+        for (var index = 0; index < count; index++)
+        {
+            var selectedIndex = Random.Shared.Next(index, shuffled.Length);
+            (shuffled[index], shuffled[selectedIndex]) = (shuffled[selectedIndex], shuffled[index]);
+        }
+
+        return shuffled[..count];
+    }
 
     private static bool SamePrompt(Prompt left, Prompt right) =>
         left.AppName == right.AppName &&
