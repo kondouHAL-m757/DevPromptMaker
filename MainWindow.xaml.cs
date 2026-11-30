@@ -10,6 +10,11 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        var workArea = SystemParameters.WorkArea;
+        MinWidth = Math.Min(MinWidth, workArea.Width);
+        MinHeight = Math.Min(MinHeight, workArea.Height);
+        Width = Math.Min(Width, workArea.Width);
+        Height = Math.Min(Height, workArea.Height);
         LanguageSelectionComboBox.ItemsSource =
             new[] { PromptGenerator.RandomOption }.Concat(PromptGenerator.Languages);
         DatabaseSelectionComboBox.ItemsSource =
